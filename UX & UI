@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Unique Color & Animation Showcases</title>
+    <style>
+        /* Base System Setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e1b4b, #311042);
+            border-bottom: 1px solid #3730a3;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: #94a3b8;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+
+        .project-card {
+            background-color: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .project-info {
+            padding: 20px;
+            border-bottom: 1px solid #334155;
+            background-color: #111827;
+        }
+
+        .project-num {
+            font-weight: bold;
+            color: #38bdf8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin: 5px 0;
+        }
+
+        .project-desc {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* --- PREVIEW STAGE AREA --- */
+        .stage {
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* ==========================================
+           PROJECT 1: Neon Cyberpunk Pulse
+           Colors: Neon Pink (#ff007f) & Deep Obsidian (#0d0d11)
+           Animation: Continuous glow wave & scale trigger
+        ========================================== */
+        #stage-1 { background-color: #0d0d11; }
+        .cyber-btn {
+            background: transparent;
+            color: #ff007f;
+            border: 2px solid #ff007f;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+            border-radius: 4px;
+        }
+        .cyber-btn:hover {
+            background: #ff007f;
+            color: #0d0d11;
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.8);
+            transform: scale(1.05);
+        }
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border: 2px solid #ff007f;
+            animation: cyber-pulse 2s infinite;
+            opacity: 0;
+            border-radius: 4px;
+        }
+        @keyframes cyber-pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .cyber-btn:hover::before { animation: none; }
+
+        /* ==========================================
+           PROJECT 2: Pastel Tangerine Liquid Fluid
+           Colors: Cream Peach (#fff1e6) & Tangerine (#f97316)
+           Animation: Organic border-radius blob fluid motion
+        ========================================== */
+        #stage-2 { background-color: #fff1e6; }
+        .liquid-blob {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #f97316, #ff0055);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: fluid-morph 6s ease-in-out infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(249, 115, 22, 0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .liquid-blob:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+        @keyframes fluid-morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 45% 55% 60% 40% / 50% 60% 40% 50%; }
+            100% { border-radius: 65% 35% 50% 50% / 40% 45% 55% 60%; }
+        }
+
+        /* ==========================================
+           PROJECT 3: Nord Clean Toggle
+           Colors: Arctic Snow (#e5e9f0), Polar Night (#2e3440), Frost Ice (#88c0d0)
+           Animation: Spring elastic slide toggle mechanism
+        ========================================== */
+        #stage-3 { background-color: #2e3440; }
+        .nord-switch {
+            width: 75px;
+            height: 40px;
+            background-color: #4c566a;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.4s;
+            padding: 4px;
+        }
+        .nord-switch-handle {
+            width: 32px;
+            height: 32px;
+            background-color: #e5e9f0;
+            border-radius: 50%;
+            position: absolute;
+            left: 4px;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .nord-checkbox { display: none; }
+        .nord-checkbox:checked + .nord-switch {
+            background-color: #88c0d0;
+        }
+        .nord-checkbox:checked + .nord-switch .nord-switch-handle {
+            transform: translateX(35px);
+            background-color: #eceff4;
+        }
+
+        /* ==========================================
+           PROJECT 4: Electric Emerald Card Flip
+           Colors: Matrix Obsidian (#05140b) & Vivid Mint Mint (#10b981)
+           Animation: true 3D spatial axis perspective rotation
+        ========================================== */
+        #stage-4 { background-color: #05140b; perspective: 1000px; }
+        .flip-card {
+            width: 260px;
+            height: 160px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .flip-card:hover { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 12px;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 1.1rem;
+        }
+        .card-front {
+            background: #0b2516;
+            color: #10b981;
+        }
+        .card-back {
+            background: #10b981;
+            color: #05140b;
+            font-weight: bold;
+            transform: rotateY(180deg);
+        }
+
+        /* ==========================================
+           PROJECT 5: Velvet Minimalist Loading Wave
+           Colors: Velvet Eggplant (#1e112a) & Bright Amethyst (#a855f7)
+           Animation: Sequenced delay structural loading wave
+        ========================================== */
+        #stage-5 { background-color: #1e112a; }
+        .wave-box { display: flex; gap: 8px; }
+        .wave-bar {
+            width: 10px;
+            height: 50px;
+            background-color: #a855f7;
+            border-radius: 4px;
+            animation: modern-wave 1.2s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; background-color: #c084fc; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; background-color: #e879f9; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; background-color: #f472b6; }
+        @keyframes modern-wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(2.2); }
+        }
+
+        /* ==========================================
+           PROJECT 6: Solar Eclipse Magnetic Button
+           Colors: Cosmic Space (#090d16) & Solar Corona (#fbbf24)
+           Animation: Expanding radial masking ripple on hover
+        ========================================== */
+        #stage-6 { background-color: #090d16; }
+        .solar-btn {
+            background: #111827;
+            color: #fbbf24;
+            border: 2px solid #fbbf24;
+            padding: 16px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.4s;
+        }
+        .solar-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: #fbbf24;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: -1;
+        }
+        .solar-btn:hover { color: #090d16; }
+        .solar-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ==========================================
+           PROJECT 7: Crimson Pulse Soft Alert
+           Colors: Crimson Maroon (#2a080c) & Hot Coral Red (#ef4444)
+           Animation: Keyframe box-shadow layer expansion
+        ========================================== */
+        #stage-7 { background-color: #2a080c; }
+        .pulse-badge {
+            width: 24px;
+            height: 24px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            animation: emergency-ring 1.6s infinite;
+        }
+        @keyframes emergency-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        /* ==========================================
+           PROJECT 8: Cyber Glow Text Stroke Reveal
+           Colors: Midnight Sea (#021526) & Electric Turquoise (#06b6d4)
+           Animation: Stroke dashoffset filling typography effect
+        ========================================== */
+        #stage-8 { background-color: #021526; }
+        .reveal-text-svg {
+            width: 280px;
+            height: 60px;
+        }
+        .reveal-text-svg text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            fill: none;
+            stroke: #06b6d4;
+            stroke-width: 1.5;
+            stroke-dasharray: 250;
+            stroke-dashoffset: 250;
+            animation: draw-text 4s linear infinite alternate;
+        }
+        @keyframes draw-text {
+            0% { stroke-dashoffset: 250; fill: rgba(6, 182, 212, 0); }
+            70% { stroke-dashoffset: 0; fill: rgba(6, 182, 212, 0); }
+            100% { stroke-dashoffset: 0; fill: rgba(6, 182, 212, 1); }
+        }
+
+        /* ==========================================
+           PROJECT 9: Clean Minimalist Elastic Input Float
+           Colors: Charcoal Slate (#111827) & Bright Indigo Slate (#6366f1)
+           Animation: Pure CSS CSS :placeholder-shown focus shift
+        ========================================== */
+        #stage-9 { background-color: #111827; }
+        .input-group {
+            position: relative;
+            width: 260px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid #374151;
+            border-radius: 8px;
+            outline: none;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .input-group label {
+            position: absolute;
+            left: 12px; top: 12px;
+            color: #6b7280;
+            pointer-events: none;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background-color: #111827;
+            padding: 0 4px;
+        }
+        .input-group input:focus { border-color: #6366f1; }
+        .input-group input:focus ~ label,
+        .input-group input:not(:placeholder-shown) ~ label {
+            top: -10px;
+            left: 8px;
+            font-size: 0.8rem;
+            color: #6366f1;
+        }
+
+        /* ==========================================
+           PROJECT 10: Retro Synthwave Grid Horizon
+           Colors: Deep Violet (#170024) & Hot Laser Pink (#ff00aa)
+           Animation: Infinite translate loop pseudo-depth layout
+        ========================================== */
+        #stage-10 { background-color: #170024; flex-direction: column; }
+        .synth-grid {
+            position: absolute;
+            bottom: 0; width: 100%; height: 60%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 170, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 170, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center top;
+            transform: perspective(100px) rotateX(60deg);
+            animation: grid-move 2.5s linear infinite;
+        }
+        @keyframes grid-move {
+            0% { background-position: center 0px; }
+            100% { background-position: center 30px; }
+        }
+        .synth-sun {
+            width: 90px; height: 90px;
+            background: linear-gradient(#ff00aa, #ffcc00);
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 30px rgba(255, 0, 170, 0.6);
+            transform: translateY(-20px);
+        }
+
+        /* Responsive */
+        @media(min-width: 768px) {
+            .container { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>10 Unique UI & UX Concept Components</h1>
+        <p>A unified catalog file showing unique branding colors paired with distinct animation properties.</p>
+    </header>
+
+    <main class="container">
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 01</span>
+                <h2 class="project-title">Cyberpunk Pulse</h2>
+                <p class="project-desc">Theme: Obsidian & Neon Pink. Feature: Pseudo-element ring scale & blur transform matrix.</p>
+            </div>
+            <div class="stage" id="stage-1">
+                <button class="cyber-btn">Initialize</button>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 02</span>
+                <h2 class="project-title">Liquid Blob Morph</h2>
+                <p class="project-desc">Theme: Cream Peach & Vivid Tangerine. Feature: Continuous alternating border-radius masking.</p>
+            </div>
+            <div class="stage" id="stage-2">
+                <div class="liquid-blob">Interact</div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 03</span>
+                <h2 class="project-title">Nordic Spring Switch</h2>
+                <p class="project-desc">Theme: Polar Slate & Matte Frost Blue. Feature: Spring elastic cubic-bezier handle slide.</p>
+            </div>
+            <div class="stage" id="stage-3">
+                <label>
+                    <input type="checkbox" class="nord-checkbox">
+                    <div class="nord-switch">
+                        <div class="nord-switch-handle"></div>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 04</span>
+                <h2 class="project-title">Vivid Emerald 3D Flip</h2>
+                <p class="project-desc">Theme: Deep Forest Green & Pure Mint. Feature: True CSS perspective spatial card inversion.</p>
+            </div>
+            <div class="stage" id="stage-4">
+                <div class="flip-card">
+                    <div class="card-face card-front">Hover To Reveal</div>
+                    <div class="card-face card-back">Secure Verified Access</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 05</span>
+                <h2 class="project-title">Amethyst Loader Wave</h2>
+                <p class="project-desc">Theme: Velvet Eggplant & Royal Amethyst. Feature: Sequenced nth-child micro-animation delays.</p>
+            </div>
+            <div class="stage" id="stage-5">
+                <div class="wave-box">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 06</span>
+                <h2 class="project-title">Solar Eclipse Ripple</h2>
+                <p class="project-desc">Theme: Deep Space & Amber Gold. Feature: Centered absolute mask overlay tracking expand.</p>
+            </div>
+            <div class="stage" id="stage-6">
+                <button class="solar-btn">Trigger System</button>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 07</span>
+                <h2 class="project-title">Crimson Beacon Pulse</h2>
+                <p class="project-desc">Theme: Deep Maroon & Bright Hot Coral. Feature: Box-shadow layer dilation loop.</p>
+            </div>
+            <div class="stage" id="stage-7">
+                <div class="pulse-badge"></div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 08</span>
+                <h2 class="project-title">Turquoise Vector Draw</h2>
+                <p class="project-desc">Theme: Navy Abyss & Cyan Turquoise. Feature: SVG stroke-dashoffset outline path tracing.</p>
+            </div>
+            <div class="stage" id="stage-8">
+                <svg class="reveal-text-svg">
+                    <text x="50%" y="70%" text-anchor="middle">DESIGN</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 09</span>
+                <h2 class="project-title">Elastic Floating Input</h2>
+                <p class="project-desc">Theme: Dark Slate & Indigo Tint. Feature: Smart pseudo-class placeholder condition detection.</p>
+            </div>
+            <div class="stage" id="stage-9">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" ">
+                    <label for="username">Enter Username</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-info">
+                <span class="project-num">Project 10</span>
+                <h2 class="project-title">Synthwave Horizon Grid</h2>
+                <p class="project-desc">Theme: Neon Violet & Sun Yellow. Feature: Infinite vertical background position translation loop.</p>
+            </div>
+            <div class="stage" id="stage-10">
+                <div class="synth-sun"></div>
+                <div class="synth-grid"></div>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>
